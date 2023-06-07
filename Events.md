@@ -78,7 +78,7 @@ Conditions:
 - `(M)` means that the associated attribute is *Mandatory*.  No `(M)` hence means the entry is optional
 
 <details>
-  <summary>Attributes</summary>
+  <summary>### List of Attributes</summary>
 
   #### Version (M)
   The version of the parser to use
