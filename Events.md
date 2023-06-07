@@ -77,6 +77,8 @@ Conditions:
 - Forms are represented as `FormID|Plugin` or `FormID`, if the plugin load order is fixed (such as for base game and official DLCs)
 - `(M)` means that the associated attribute is *Mandatory*.  No `(M)` hence means the entry is optional
 
+<details>
+  <summary>Attributes</summary>
 #### Version (M)
 The version of the parser to use
 
@@ -187,6 +189,7 @@ A list of quest forms to check if they are running or not
 
 #### Completed
 A list of quest forms to check if they are completed or not
+</details>
 
 # Event Start
 When Acheron calls for your event, the following exposition holds:
