@@ -12,7 +12,7 @@ The player is defeated, as well as every actor of the enemy faction but a follow
 ## Civilian
 The player and all their followers are defeated but some (to the player friendly) passerby got in combat with the enemy before they could collect their spoils of war. Think of this as some hunter helping you out and winning, or perhaps an Imperial/Stormcloak patrol helping you out in your time of need.
 
-### Guard
+## Guard
 The player and all their followers are defeated by some guard they were in combat with.  
 This is similar to the Hostile type, except this time the *enemy faction* is some guard faction.
 
