@@ -1,26 +1,26 @@
 Acheron, by default, does not provide any complex Events on its own. Instead it relies on external mods to create their own quest and append them to Acherons internal event storage. These events will then be started when combat is ending iff their respective conditions apply
 
-## Types of Events
+# Types of Events
 There are many ways how combat can end and how they end can influence what should happen after everyone sheathed their weapon. Acheron simplifies this division for mod authors by dividing events into 5 categories:
 
-### Hostile
+## Hostile
 The player and all their followers have all been defeated by some enemy faction with at least one of that enemy faction still being alive and well.
 
-### Follower
+## Follower
 The player is defeated, as well as every actor of the enemy faction but a follower is still standing and saved the day!
 
-### Civilian
+## Civilian
 The player and all their followers are defeated but some (to the player friendly) passerby got in combat with the enemy before they could collect their spoils of war. Think of this as some hunter helping you out and winning, or perhaps an Imperial/Stormcloak patrol helping you out in your time of need.
 
 ### Guard
 The player and all their followers are defeated by some guard they were in combat with.  
 This is similar to the Hostile type, except this time the *enemy faction* is some guard faction.
 
-### NPC
+## NPC
 The player was not involved in the encounter.  
 Perhaps an Imperial and Stormcloak patrol are clashing near the road and you just pass by. If you do not join the fight and all actors of one faction are defeated, then this event type will be invoked.
 
-## Event Start
+# Event Start
 When Acheron calls for your event, the following exposition holds:
 - All actors which are not defeated will be in combat by the time your quest is started
 - Hostility remains unchanged. The "IsHostileToActor" condition/papyrus function will continue to return the expected result
