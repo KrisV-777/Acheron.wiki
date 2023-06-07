@@ -61,7 +61,7 @@ By the time your quest starts, you are in combat. This means that any combat spe
 
 # Best Practices
 ## Use Friend Factions
-Hostility in Acheron remains unchanged, so when 2 actors become aware of each other, they *will* turn hostile. To avoid this, create a faction which references itself as a friend and attach it to every Alias in your quest. This way you can avoid that AI packages or dialogue cause combat to break out unexpectedly. 
+Hostility in Acheron remains unchanged, so if 2 hostile actors become aware of each other, they *will* turn hostile, independent of their pacification status. To avoid this, create a faction which references itself as a friend and attach it to every Alias in your quest. This way you can avoid that AI packages or dialogue cause combat to break out unexpectedly. 
 
 ## Rescue the Player
 At the end of your event, make sure the player is neither defeated nor pacified. It is your responsibility to ensure that the player can continue their game as usual once your event ends
