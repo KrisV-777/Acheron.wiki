@@ -1,7 +1,7 @@
 Acheron, by default, does not provide any complex Events on its own. Instead it relies on external mods to create their own quest and append them to Acherons internal event storage. These events will then be started when combat is ending iff their respective conditions apply
 
 # Adding an Event
-Events are stored as `yaml` files in `Data\\SKSE\\Acheron\\Consequences\\<EventType>`. When you want to add a new Event to Acheron, you hence create a `event.yaml` config file and add it to appropriate folder.  
+Events are stored as `yaml` files in `Data\\SKSE\\Acheron\\Consequences\\<EventType>`. When you want to add a new Event to Acheron, you hence create a new `event.yaml` file and add it to appropriate folder.  
 For example, a "Hostile" type event would go into `Data\\SKSE\\Acheron\\Consequences\\Hostile\\MyCoolEvent.yml`
 
 ## Types of Events
