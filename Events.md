@@ -1,24 +1,78 @@
 Acheron, by default, does not provide any complex Events on its own. Instead it relies on external mods to create their own quest and append them to Acherons internal event storage. These events will then be started when combat is ending iff their respective conditions apply
 
-# Types of Events
+# Adding an Event
+Events are stored as `yaml` files in `Data\\SKSE\\Acheron\\Consequences\\<EventType>`. When you want to add a new Event to Acheron, you hence create a `event.yaml` config file and add it to appropriate folder.  
+For example, a "Hostile" type event would go into `Data\\SKSE\\Acheron\\Consequences\\Hostile\\MyCoolEvent.yml`
+
+## Types of Events
 There are many ways how combat can end and how they end can influence what should happen after everyone sheathed their weapon. Acheron simplifies this division for mod authors by dividing events into 5 categories:
 
-## Hostile
+### Hostile
 The player and all their followers have all been defeated by some enemy faction with at least one of that enemy faction still being alive and well.
 
-## Follower
+### Follower
 The player is defeated, as well as every actor of the enemy faction but a follower is still standing and saved the day!
 
 ## Civilian
 The player and all their followers are defeated but some (to the player friendly) passerby got in combat with the enemy before they could collect their spoils of war. Think of this as some hunter helping you out and winning, or perhaps an Imperial/Stormcloak patrol helping you out in your time of need.
 
-## Guard
+### Guard
 The player and all their followers are defeated by some guard they were in combat with.  
 This is similar to the Hostile type, except this time the *enemy faction* is some guard faction.
 
-## NPC
+### NPC
 The player was not involved in the encounter.  
 Perhaps an Imperial and Stormcloak patrol are clashing near the road and you just pass by. If you do not join the fight and all actors of one faction are defeated, then this event type will be invoked.
+
+## Creating the Config File
+
+Take a look at this example file here:
+```yaml
+Version: 2
+
+Name: Example Name
+Description: Some description to describe Event "Example Name"
+Quest: 0xABC|Example.esp
+
+Priority: 2
+Cooldown: 0
+Teleport: false
+InCombat: false
+Hidden: false
+
+Requirements:
+    - Temples.esm
+    - Horses.esp
+
+Conditions:
+    Assailant:
+        RaceType:
+            - Human
+        Faction:
+            - 0x7F30E|Temples.esm: true
+            - 0xA7EF|Example.esp: false
+        Keyword:
+            - 688827|Skyrim.esm: true
+
+    Victim:
+        Faction:
+            - 0x7F30E|Temples.esm: false
+        Keyword:
+            - 688827: false
+        Location:
+            - 0x976ABC|Horses.esp: false
+        Worldspace:
+            - 0x3C
+
+    Quest:
+        Running:
+            - 0x01EA51|Skyrim.esm: false
+        Completed:
+            - 0x01EA51|Skyrim.esm: false
+            - 0x1EA50|Skyrim.esm
+
+```
+
 
 # Event Start
 When Acheron calls for your event, the following exposition holds:
