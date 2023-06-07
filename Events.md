@@ -59,11 +59,11 @@ subject.IsHostileToActor( Assailant ) == 1 AND subject.IsHostileToActor( Victim_
 **However**, there is also an important detail to remember here:  
 By the time your quest starts, you are in combat. This means that any combat specific events as well as Scenes which stop on combat will fire/stop the moment your quest starts. For that matter, I recommend starting your Quest with an `RegisterForSingleUpdate(0.5)` and putting your actual initialization into the `OnUpdate` code instead and potentially condition combat specific events on some Quest Stage that you set once the `OnUpdate` event is invoked
 
-## Best Practices
-- **Use Friend Factions**  
+# Best Practices
+##Use Friend Factions
 Hostility in Acheron remains unchanged, so when 2 actors become aware of each other, they *will* turn hostile. To avoid this, create a faction which references itself as a friend and attach it to every Alias in your quest. This way you can avoid that AI packages or dialogue cause combat to break out unexpectedly. 
-- **When your event ends, ensure that the player is neither defeated nor pacified**  
+##When your event ends, ensure that the player is neither defeated nor pacified
 It is your responsibility to ensure that the player can continue their game as usual once your event ends
-- **Think about what happens when combat breaks out again**  
+##Think about what happens when combat breaks out again
 By default, Acheron does not disable itself after some Event starts. This means that is technically possible that after combat breaks out during your event, Acheron will start another event once combat has ended again. The event that has been started is claiming ownership of the existing environment. This means that in such cases, your quest is expected to shut down.  
 If this is causes issues in your story, consider disabled consequences for the duration of your event. (`Acheron.DisableConsequence(true)`). Make sure to enable them again afterwards
