@@ -58,7 +58,7 @@ Conditions:
         Faction:
             - 0x7F30E|Temples.esm: false
         Keyword:
-            - 688827: false
+            - 0xA82BB: false
         Location:
             - 0x976ABC|Horses.esp: false
         Worldspace:
@@ -74,10 +74,119 @@ Conditions:
 ```
 
 ### Attributes
+- Forms are represented as `FormID|Plugin` or `FormID`, if the plugin load order is fixed (such as for base game and official DLCs)
+- `(M)` means that the associated attribute is *Mandatory*.  No `(M)` hence means the entry is optional
+
 #### Version
+The version of the parser to use
 
+#### Name (M)
+The name of the event. This is the name the user reads in the MCM.
+It should be unique across the entire category.
 
+#### Description
+A short description of your event, will be displayed in the MCM Highlight.
 
+#### Quest (M)
+The Quest to start when your Event is chosen
+
+#### Priority (M)
+- 0: Default events; A simple fallback event. These events should contain little to no story and be very generic and radiant
+- 1: Common events; majority of events should be placed here. If you dont know which category to use, you likely want to use this one
+- 2: Story Generic events; Story events, usually with strict conditioning that are NOT time sensitive.  
+Ask yourself: "Does it break my quest if this event doesnt happen the next time the player is defeated?"
+- 3: Story Priority events; Time sensitive story events. Useful when you want a specific event to definitely be chosen in a very specific environment
+
+#### Cooldown
+The time (in in-game hours) that should pass between individual calls to this event;
+Default: 0
+
+#### Teleport (M)
+If this event teleports the player away.
+
+#### InCombat (M)
+If this event may start while the player is still in combat.
+
+#### Requirements
+Other mods this event depends on.
+
+#### Conditions
+A set of conditions that needs to apply in order for the event to be chosen. Conditions may be written down as scalars (single value) or a map, which case the second entry is either `true` or `false` stating if the value should be present, or not. Scalars are implicitly treated as `true`.
+
+#### Assailant
+Conditions to run on the faction winning the encounter. For `true` conditions, the condition must evaluate `true` for some actor in the group. For `false` conditions, the condition must be invalid for all actors in the group.
+
+#### Victim
+Conditions to run on the victim of the group. This is either the player or (in case the player didn't participate) the last actor that has been defeated.
+
+#### RaceType
+One of:
+- Wolf  
+- Dog  
+- Chicken  
+- Hare  
+- FlameAtronach  
+- FrostAtronach  
+- StormAtronach  
+- Bear  
+- Chaurus  
+- Cow  
+- Deer  
+- ChaurusHunter  
+- Gargoyle  
+- Lurker  
+- Boar  
+- DwarvenBallista  
+- Seeker  
+- Netch  
+- Riekling  
+- AshHopper  
+- Dragon  
+- DragonPriest  
+- Draugr  
+- DwarvenSphere  
+- DwarvenSpider  
+- DwarvenCenturion  
+- Falmer  
+- Spider  
+- Giant  
+- Goat  
+- Hagraven  
+- Horker  
+- Horse  
+- IceWraith  
+- Mammoth  
+- Mudcrab  
+- Sabrecat  
+- Skeever  
+- Slaughterfish  
+- Spriggan  
+- Troll  
+- VampireLord  
+- Werewolf  
+- Wispmother  
+- Wisp  
+
+#### Faction
+A list of faction forms to check the condition target against
+
+#### Keyword
+A list of keyword forms to check the condition target against
+
+#### Location
+A list of location forms to check the condition target against
+
+#### Worldspace
+A list of Worldspace forms to check the condition target against
+
+#### Quest
+Conditions to run on a quest
+
+#### Running
+A list of quest forms to check if they are running or not
+
+#### Completed
+A list of quest forms to check if they are completed or not
 
 # Event Start
 When Acheron calls for your event, the following exposition holds:
