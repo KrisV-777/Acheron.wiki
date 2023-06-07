@@ -13,7 +13,7 @@ The player and all their followers have all been defeated by some enemy faction 
 ### Follower
 The player is defeated, as well as every actor of the enemy faction but a follower is still standing and saved the day!
 
-## Civilian
+### Civilian
 The player and all their followers are defeated but some (to the player friendly) passerby got in combat with the enemy before they could collect their spoils of war. Think of this as some hunter helping you out and winning, or perhaps an Imperial/Stormcloak patrol helping you out in your time of need.
 
 ### Guard
