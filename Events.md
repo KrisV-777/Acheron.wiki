@@ -79,6 +79,7 @@ Conditions:
 
 <details>
   <summary>Attributes</summary>
+
   #### Version (M)
   The version of the parser to use
 
@@ -189,6 +190,7 @@ Conditions:
 
   #### Completed
   A list of quest forms to check if they are completed or not
+
 </details>
 
 # Event Start
