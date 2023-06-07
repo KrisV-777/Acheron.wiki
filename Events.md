@@ -63,9 +63,9 @@ By the time your quest starts, you are in combat. This means that any combat spe
 ## Use Friend Factions
 Hostility in Acheron remains unchanged, so when 2 actors become aware of each other, they *will* turn hostile. To avoid this, create a faction which references itself as a friend and attach it to every Alias in your quest. This way you can avoid that AI packages or dialogue cause combat to break out unexpectedly. 
 
-## Ensure to rescue the Player
+## Rescue the Player
 At the end of your event, make sure the player is neither defeated nor pacified. It is your responsibility to ensure that the player can continue their game as usual once your event ends
 
-## Consider Combat breakouts
+## Combat
 By default, Acheron does not disable itself after some Event starts. This means that is technically possible that after combat breaks out during your event, Acheron will start another event once combat has ended again. The event that has been started is claiming ownership of the existing environment. This means that in such cases, your quest is expected to shut down.  
 If this is causes issues in your story, consider disabled consequences for the duration of your event. (`Acheron.DisableConsequence(true)`). Make sure to enable them again afterwards
