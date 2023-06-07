@@ -14,6 +14,4 @@ To inform Acheron of instances in which it should not take any actions to interv
 TODO...
 ```
 
-Let's go over each key:
-
-TODO...
+TODO... Explain every attribute
