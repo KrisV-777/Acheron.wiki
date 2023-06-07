@@ -26,7 +26,7 @@ Perhaps an Imperial and Stormcloak patrol are clashing near the road and you jus
 
 ## Creating the Config File
 
-Take a look at this example file here:
+### Example
 ```yaml
 Version: 2
 
@@ -72,6 +72,11 @@ Conditions:
             - 0x1EA50|Skyrim.esm
 
 ```
+
+### Attributes
+#### Version
+
+
 
 
 # Event Start
