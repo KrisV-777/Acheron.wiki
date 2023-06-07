@@ -74,11 +74,12 @@ Conditions:
 ```
 
 ### Attributes
-- Forms are represented as `FormID|Plugin` or `FormID`, if the plugin load order is fixed (such as for base game and official DLCs)
-- `(M)` means that the associated attribute is *Mandatory*.  No `(M)` hence means the entry is optional
 
 <details>
-  <summary>### List of Attributes</summary>
+  <summary>List of Attributes</summary>
+
+  - Forms are represented as `FormID|Plugin` or `FormID`, if the plugin load order is fixed (such as for base game and official DLCs)
+  - `(M)` means that the associated attribute is *Mandatory*.  No `(M)` hence means the entry is optional
 
   #### Version (M)
   The version of the parser to use
