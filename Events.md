@@ -74,27 +74,24 @@ Conditions:
 ```
 
 ### Attributes
-- Forms are represented as `FormID|Plugin` or `FormID`, if the plugin load order is fixed (such as for base game and official DLCs)
-- `(M)` means that the associated attribute is *Mandatory*.  No `(M)` hence means the entry is optional
 
 <details>
-  <summary>View</summary>
+  <summary>List of Attributes</summary>
 
-
-  #### Version (M)
+  #### Version (Mandatory)
   The version of the parser to use
 
-  #### Name (M)
+  #### Name (Mandatory)
   The name of the event. This is the name the user reads in the MCM.
   It should be unique across the entire category.
 
   #### Description
   A short description of your event, will be displayed in the MCM Highlight.
 
-  #### Quest (M)
+  #### Quest (Mandatory)
   The Quest to start when your Event is chosen
 
-  #### Priority (M)
+  #### Priority (Mandatory)
   - 0: Default events; A simple fallback event. These events should contain little to no story and be very generic and radiant
   - 1: Common events; majority of events should be placed here. If you dont know which category to use, you likely want to use this one
   - 2: Story Generic events; Story events, usually with strict conditioning that are NOT time sensitive.  
@@ -105,10 +102,10 @@ Conditions:
   The time (in in-game hours) that should pass between individual calls to this event;
   Default: 0
 
-  #### Teleport (M)
+  #### Teleport (Mandatory)
   If this event teleports the player away.
 
-  #### InCombat (M)
+  #### InCombat (Mandatory)
   If this event may start while the player is still in combat.
 
   #### Requirements
