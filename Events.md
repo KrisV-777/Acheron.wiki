@@ -67,5 +67,5 @@ Hostility in Acheron remains unchanged, so when 2 actors become aware of each ot
 At the end of your event, make sure the player is neither defeated nor pacified. It is your responsibility to ensure that the player can continue their game as usual once your event ends
 
 ## Avoid or handle Combat
-By default, Acheron does not disable itself after some Event starts. This means that is technically possible that after combat breaks out during your event, Acheron will start another event once combat has ended again. The event that has been started is claiming ownership of the existing environment. This means that in such cases, your quest is expected to shut down.  
-If this is causes issues in your story, consider disabled consequences for the duration of your event. (`Acheron.DisableConsequence(true)`). Make sure to enable them again afterwards
+By default, Acheron does not disable itself after some Event starts. This means that is technically possible that after combat breaks out during your event, Acheron will start another event once combat has ended again.  
+The event that has been started last is claiming ownership of the existing environment. This means that in such cases, your quest is expected to shut down. If this is causes issues in your story, consider temporarily disabling consequences for the duration of your event. (`Acheron.DisableConsequence(true)`).
