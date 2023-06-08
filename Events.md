@@ -5,7 +5,7 @@ Events are stored as `yaml` files in `Data\\SKSE\\Acheron\\Consequences\\<EventT
 For example, a "Hostile" type event would go into `Data\\SKSE\\Acheron\\Consequences\\Hostile\\MyCoolEvent.yml`
 
 ## Types of Events
-There are many ways how combat can end and how they end can influence what should happen after everyone sheathed their weapon. Acheron simplifies this division for mod authors by dividing events into 5 categories:
+There are many ways how combat can end and how they end can influence what should happen in an event. Acheron simplifies this division for mod authors by dividing events into 5 categories, which allows you to only focus on a specific environment at a time.
 
 ### Hostile
 The player and all their followers have all been defeated by some enemy faction with at least one of that enemy faction still being alive and well.
