@@ -216,7 +216,7 @@ subject.IsHostileToActor( Assailant ) == 1 AND subject.HasKeyword( AcheronDefeat
 // Victim_Ally
 subject.IsHostileToActor( Assailant ) == 1 AND subject.IsHostileToActor( Victim_Party ) == 0 AND subject.HasKeyword( AcheronDefeated ) == 1
 ```
-notice how we do not need to check for combat here, as the enemy actors are all either defeated or dead by the time your event is called
+notice how we do not need to check for combat here, as the assailants enemies are all either defeated or dead by the time your event is called
 
 You can also find the actors of a third party by cross checking hostility, and similar for any other n'th party:
 ```Java
