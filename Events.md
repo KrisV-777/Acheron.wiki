@@ -79,7 +79,7 @@ Conditions:
   <summary>List of Attributes</summary>
 
   #### Version (Mandatory)
-  The version of the parser to use
+  The version of the parser to use. I recommend using the same version as in the example, which is usually the most up-to-date one (that also has documentation available)
 
   #### Name (Mandatory)
   The name of the event. This is the name the user reads in the MCM.
