@@ -124,7 +124,7 @@ Conditions to run on the party that decided the most recent combat for themselve
 Conditions to run on the victim of the most recent encounter. This is either the player or (if the player has not been defeated) the actor that has been defeated most recently.
 
     - RaceType:  
-The Race of some actor. This condition only makes sense for the assailants, as the victim will always be a human in Acheron.
+The Race of some actor. This condition only makes sense for the assailants, as the victim will always be a human.
 Should be one of the following:
       - Wolf
       - Dog
