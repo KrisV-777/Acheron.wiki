@@ -78,25 +78,31 @@ Conditions:
 <details>
   <summary>List of Attributes</summary>
 
-  #### Version (Mandatory)
-  The version of the parser to use. I recommend using the same version as in the example, which is usually the most up-to-date one (that also has documentation available).
+- **Version**:
+The version of the *parser* to use, i.e. how your file should be interpreted and read by Acheron. Unless you know what you are doing, it is recommended to leave this at the same version as the guide you are using as reference.
 
-  #### Name (Mandatory)
-  The name of the event. This is the name the user reads in the MCM.
-  It should be unique across the entire category.
+- **Name**:
+The (human readable) name of your event. This is the name displayed the the User in Acherons MCM. The name should be unique across all other events in that category, hence I recommend using the following naming scheme: `(<Prefix>) Name`
 
-  #### Description
-  A short description of your event, will be displayed in the MCM Highlight.
+- Description:
+A short (human readable) description for your event. This should be at most 1 sentence long and will be displayed in the MCM as the description text when your event is hovered.
 
-  #### Quest (Mandatory)
-  The Quest to start when your Event is chosen
+- **Quest**
+Acheron Events are all stored as quests. This here should point at the quest form containing the event Acheron should start.
+
+- **Priority**
+The priority of your event. Should be one of the following:
+  1. _Default Events_ (0); Simple fallback events that require little to no context to be played. No story, fully radiant.
+  2. _Common Events_; Generic events which may include some story reference but are mostly radiant still.
+  3. _Story Events_; Events which want to start or continue some story. These events are usually not radiant and are intended to advance character/story progression in some way, but aren't time sensitive, i.e. don't _break_ the underlying story when the event isn't played on the very next defeat.
+  4. _Priority Events_; 
 
   #### Priority (Mandatory)
-  - 0: Default events; A simple fallback event. These events should contain little to no story and be very generic and radiant
-  - 1: Common events; majority of events should be placed here. If you dont know which category to use, you likely want to use this one
-  - 2: Story Generic events; Story events, usually with strict conditioning that are NOT time sensitive.  
+  - 1: (0) Default events; A simple fallback event. These events should contain little to no story and be very generic and radiant
+  - 2: (1) Common events; majority of events should be placed here. If you dont know which category to use, you likely want to use this one
+  - 3: (2) Story Generic events; Story events, usually with strict conditioning that are NOT time sensitive.  
   Ask yourself: "Does it break my quest if this event doesnt happen the next time the player is defeated?"
-  - 3: Story Priority events; Time sensitive story events. Useful when you want a specific event to definitely be chosen in a very specific environment
+  - 4: (3) Story Priority events; Time sensitive story events. Useful when you want a specific event to definitely be chosen in a very specific environment
 
   #### Cooldown
   The time (in in-game hours) that should pass between individual calls to this event;
