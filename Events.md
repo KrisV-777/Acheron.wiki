@@ -231,12 +231,21 @@ subject.IsHostileToActor( Assailant ) == 1 AND subject.IsHostileToActor( Victim_
 By the time your quest starts, you are in combat. This means that any combat specific events as well as Scenes which stop on combat will fire/stop the moment your quest starts. For that matter, I recommend starting your Quest with an `RegisterForSingleUpdate(0.5)` and putting your actual initialization into the `OnUpdate` code instead and potentially condition combat specific events on some Quest Stage that you set once the `OnUpdate` event is invoked
 
 # Best Practices
-## Use Friend Factions
-Hostility in Acheron remains unchanged, so if 2 hostile actors become aware of each other, they *will* turn hostile, independent of their pacification status. To avoid this, create a faction which references itself as a friend and attach it to every Alias in your quest. This way you can avoid that AI packages or dialogue cause combat to break out unexpectedly. 
+Events for Acheron can become quite complicated. Most importantly, once your event starts, Acheron will no longer manage the defeat status of actors around you. Who stays defeated and who stands up is entirely your responsibility which will allow you to add any detail to your mod, but also makes you responsible if some actor never recovers from their status.  
+Also keep in mind that your events may be played while surrounded by a large variety of potentially hostile actors. Combat may be suppressed for the most part, but this suppression is kept rather loose to allow NPC to still behave in a way that feels intuitive and realistic.
 
-## Rescue the Player
-At the end of your event, make sure the player is neither defeated nor pacified. It is your responsibility to ensure that the player can continue their game as usual once your event ends
+- **Rescue the player**
+As mentioned, once your event starts, you are in charge of what happens to defeated actors. The absolute most important part of this "being in charge" is that you make sure here that the player is **always** rescued and released at the end of an event. Not doing so will soft lock the player or create other oddities.
 
-## Avoid or handle Combat
-By default, Acheron does not disable itself after some Event starts. This means that is technically possible that after combat breaks out during your event, Acheron will start another event once combat has ended again.  
-The event that has been started last is claiming ownership of the existing environment. This means that in such cases, your quest is expected to shut down. If this is causes issues in your story, consider temporarily disabling consequences for the duration of your event. (`Acheron.DisableConsequence(true)`).
+- **Friend Factions**  
+Acheron itself will never adjust the hostility of Actors, which allows you to still use the "IsHostileToActor()" function the way its supposed to. However, this also means that actively making 2 hostile Actors aware of each other *will* cause these 2 Actors to engage into combat.  
+In some cases, it is impossible to reliably avoid this, for example: When you want to have the enemy engage with their victim in dialogue. Hence, to avoid this, use friend factions! These simple factions mark themselves as friends, and because you are working with a quest, you can simply add all of your aliases to this faction allowing you to work with all of the relevant actors as you're used to. And once the quest ends, the faction is cleared and hostility is back to normal.
+
+- **Beware of Combat**
+While Acheron will leave you in charge of cleaning up the aftermath of a recent battle, Acheron itself won't just disable itself for some unknown period of time.  
+Should combat out again during your event, Acheron will continue working as you'd expect and potentially start another event once combat has calmed down again. This obviously creates conflicts, because you don't want 2 events to handle the same battlefield at the same time, probably. So make sure to properly account for this:
+- You can either shut down your own event silently when combat breaks out again, and surrender the field to whichever event is started next once combat cooled down again
+- or you can disable Acheron, partially or entirely. See `Acheron.psc` for 2 functions to disable Acheron either entirely or only its consequences.
+
+Which one of these options is ideal entirely depends on your context. If you expect combat to break out during your event. Perhaps you force the player to fight for their freedom in some pit fighter arena? In such cases, it seems more logical to just disable Acheron than to completely shut down your own event, _of course it essential here that you re-enable Acheron again once your event shuts down_.  
+..Other times, perhaps during a negotiation with some bandits, a combat breaking out again may be considered as a failed negotiation and in such cases silently shutting down the event is a better approach.
