@@ -78,122 +78,116 @@ Conditions:
 <details>
   <summary>List of Attributes</summary>
 
-- **Version**:
+**Bold** attributes are mandatory.
+
+- **Version**:  
 The version of the *parser* to use, i.e. how your file should be interpreted and read by Acheron. Unless you know what you are doing, it is recommended to leave this at the same version as the guide you are using as reference.
 
-- **Name**:
+- **Name**:  
 The (human readable) name of your event. This is the name displayed the the User in Acherons MCM. The name should be unique across all other events in that category, hence I recommend using the following naming scheme: `(<Prefix>) Name`
 
-- Description:
+- Description:  
 A short (human readable) description for your event. This should be at most 1 sentence long and will be displayed in the MCM as the description text when your event is hovered.
 
 - **Quest**
 Acheron Events are all stored as quests. This here should point at the quest form containing the event Acheron should start.
 
-- **Priority**
+- **Priority**  
 The priority of your event. Should be one of the following:
-  1. _Default Events_ (0); Simple fallback events that require little to no context to be played. No story, fully radiant.
-  2. _Common Events_; Generic events which may include some story reference but are mostly radiant still.
-  3. _Story Events_; Events which want to start or continue some story. These events are usually not radiant and are intended to advance character/story progression in some way, but aren't time sensitive, i.e. don't _break_ the underlying story when the event isn't played on the very next defeat.
-  4. _Priority Events_; 
+  1. _Default Events_ (0);  
+Simple fallback events that require little to no context to be played. No story, fully radiant.
+  2. _Common Events_ (1);  
+Generic events which may include some story reference but are mostly radiant still.
+  3. _Story Events_ (2);  
+Events which want to start or continue some story. These events are usually not radiant and are intended to advance character/story progression in some way, but aren't time sensitive, i.e. don't _break_ the underlying story when the event isn't played on the very next defeat.
+  4. _Priority Events_ (3);  
+Story Events which are time sensitive. This priority is reserved for events which *require* to be played at the first valid occasion in order to maintain some intended story path. E.g. when invading a castle, you want the (first) defeat from guards to *always* capture you and throw you into the prison of that castle. Use this to essentially *override* the event selection to always have your event played.
 
-  #### Priority (Mandatory)
-  - 1: (0) Default events; A simple fallback event. These events should contain little to no story and be very generic and radiant
-  - 2: (1) Common events; majority of events should be placed here. If you dont know which category to use, you likely want to use this one
-  - 3: (2) Story Generic events; Story events, usually with strict conditioning that are NOT time sensitive.  
-  Ask yourself: "Does it break my quest if this event doesnt happen the next time the player is defeated?"
-  - 4: (3) Story Priority events; Time sensitive story events. Useful when you want a specific event to definitely be chosen in a very specific environment
+- Cooldown:  
+The time (in in-game hours) that should pass before your event can start a second time. (Default: 0)
 
-  #### Cooldown
-  The time (in in-game hours) that should pass between individual calls to this event;
-  Default: 0
+- **Teleport**:  
+If this event teleports the player to some different location.
 
-  #### Teleport (Mandatory)
-  If this event teleports the player away.
+- **InCombat:**  
+If this event is allowed to start while combat is still ongoing.
 
-  #### InCombat (Mandatory)
-  If this event may start while the player is still in combat.
+- Requirements:  
+Mods this event depends on and that should be present for this event to play out correctly.
 
-  #### Requirements
-  Other mods this event depends on.
+- Conditions:  
+Conditions are used to further specify when your event is allowed to start. The higher the priority of your event, the most strict your conditions should be, to still allow events of lower priority to be played correctly. Use them to make sure that your event can be played out correctly if its being started.  
+Conditions can either be inclusive (`true`) to signify that the condition must hold for some applicable object or exclusive (`false`) to state that the condition should be invalid for all applicable objects. If the attribute is emitted, it is assumed that the specific condition is inclusive (`true`)
+  - Assailant:  
+Conditions to run on the party that decided the most recent combat for themselves.
+  - Victim:  
+Conditions to run on the victim of the most recent encounter. This is either the player or (if the player has not been defeated) the actor that has been defeated most recently.
 
-  #### Conditions
-  A set of conditions that needs to apply in order for the event to be chosen. Conditions may be written down as scalars (single value) or a map, which case the second entry is either `true` or `false` stating if the value should be present, or not. Scalars are implicitly treated as `true`.
+    - RaceType:  
+The Race of some actor. This condition only makes sense for the assailants, as the victim will always be a human in Acheron.
+Should be one of the following:
+      - Wolf
+      - Dog
+      - Chicken
+      - Hare
+      - FlameAtronach
+      - FrostAtronach
+      - StormAtronach
+      - Bear
+      - Chaurus
+      - Cow
+      - Deer
+      - ChaurusHunter
+      - Gargoyle
+      - Lurker
+      - Boar
+      - DwarvenBallista
+      - Seeker
+      - Netch
+      - Riekling
+      - AshHopper
+      - Dragon
+      - DragonPriest
+      - Draugr
+      - DwarvenSphere
+      - DwarvenSpider
+      - DwarvenCenturion
+      - Falmer
+      - Spider
+      - Giant
+      - Goat
+      - Hagraven
+      - Horker
+      - Horse
+      - IceWraith
+      - Mammoth
+      - Mudcrab
+      - Sabrecat
+      - Skeever
+      - Slaughterfish
+      - Spriggan
+      - Troll
+      - VampireLord
+      - Werewolf
+      - Wispmother
+      - Wisp
 
-  #### Assailant
-  Conditions to run on the faction winning the encounter. For `true` conditions, the condition must evaluate `true` for some actor in the group. For `false` conditions, the condition must be invalid for all actors in the group.
+    - Faction
+A list of factions to check the condition target against
+    - Keyword
+A list of keywords to check the condition target against
+    - Location
+A list of valid locations that some actor should be in. Recommended to only use this for the victim.
+    - Worldspace
+A list of valid worldspaces that some actor should be in. Recommended to only use this for the victim.
 
-  #### Victim
-  Conditions to run on the victim of the group. This is either the player or (in case the player didn't participate) the last actor that has been defeated.
 
-  #### RaceType
-  One of:
-  - Wolf  
-  - Dog  
-  - Chicken  
-  - Hare  
-  - FlameAtronach  
-  - FrostAtronach  
-  - StormAtronach  
-  - Bear  
-  - Chaurus  
-  - Cow  
-  - Deer  
-  - ChaurusHunter  
-  - Gargoyle  
-  - Lurker  
-  - Boar  
-  - DwarvenBallista  
-  - Seeker  
-  - Netch  
-  - Riekling  
-  - AshHopper  
-  - Dragon  
-  - DragonPriest  
-  - Draugr  
-  - DwarvenSphere  
-  - DwarvenSpider  
-  - DwarvenCenturion  
-  - Falmer  
-  - Spider  
-  - Giant  
-  - Goat  
-  - Hagraven  
-  - Horker  
-  - Horse  
-  - IceWraith  
-  - Mammoth  
-  - Mudcrab  
-  - Sabrecat  
-  - Skeever  
-  - Slaughterfish  
-  - Spriggan  
-  - Troll  
-  - VampireLord  
-  - Werewolf  
-  - Wispmother  
-  - Wisp  
-
-  #### Faction
-  A list of faction forms to check the condition target against
-
-  #### Keyword
-  A list of keyword forms to check the condition target against
-
-  #### Location
-  A list of location forms to check the condition target against
-
-  #### Worldspace
-  A list of Worldspace forms to check the condition target against
-
-  #### Quest
-  Conditions to run on a quest
-
-  #### Running
-  A list of quest forms to check if they are running or not
-
-  #### Completed
-  A list of quest forms to check if they are completed or not
+  - Quest
+The following conditions are all run on specific quests, checking if their current status is the same as the one specified by the condition:
+    - Running
+If the given quest is currently running.
+    - Completed
+If the given quest has already been completed.
 
 </details>
 
