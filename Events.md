@@ -172,21 +172,21 @@ Should be one of the following:
       - Wispmother
       - Wisp
 
-    - Faction
+    - Faction:  
 A list of factions to check the condition target against
-    - Keyword
+    - Keyword:  
 A list of keywords to check the condition target against
-    - Location
+    - Location:  
 A list of valid locations that some actor should be in. Recommended to only use this for the victim.
-    - Worldspace
+    - Worldspace:  
 A list of valid worldspaces that some actor should be in. Recommended to only use this for the victim.
 
 
-  - Quest
+  - Quest:  
 The following conditions are all run on specific quests, checking if their current status is the same as the one specified by the condition:
-    - Running
+    - Running:  
 If the given quest is currently running.
-    - Completed
+    - Completed:  
 If the given quest has already been completed.
 
 </details>
