@@ -8,7 +8,7 @@ As a framework attempting to centralize death alternative style projects, Achero
 1. [**Events**](https://github.com/Scrabx3/Acheron/wiki/Events)  
 Acheron does not offer anything meaningful to the question _what should happen when the player is defeated_, allowing it to stay neutral and bend to pretty much any interpretation of what a Death Alternative should really be doing.  
 Events are appended to Acheron through `.yml` files which describe the Event and the environment it should be played in.
-2. _Hunter Pride_  
+2. [**Hunter Pride**](https://github.com/Scrabx3/Acheron/wiki/Hunter-Pride)  
 Hunter Pride is used to allow the player to interact with defeated NPC. When a NPC is defeated, the activation prompt is changed to "Defeated" and activating this defeated NPC will open a new menu managed by Acheron. By default Acheron offers options to..
     - *Rescue* a NPC with a potion
     - *Execute* (kill) that NPC
