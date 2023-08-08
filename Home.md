@@ -16,8 +16,8 @@ Hunter Pride is used to allow the player to interact with defeated NPC. When a N
     - *Drain* (Feed and kill) that NPC   
 
     but authors may also add their own options to give the player entirely new ways of interacting with defeated NPC; Like poisoning them or tying them up.
-3. _Papyrus_  
+3. [**Papyrus**](https://github.com/Scrabx3/Acheron/wiki/Papyrus)  
 Acheron also offers a Papyrus API that can be used to be integrated with. This API is primarily going to be used by the two previous options, but consider that you can also use the API to react to an Actor being defeated passively. Like adding a debuff to the Player/a NPC every time they are defeated.
-4. _Validation_  
+4. [**Validation**](https://github.com/Scrabx3/Acheron/wiki/Validation)  
 Less exciting, but just as important, Validation uses a config system which allows you to disable Acheron (partially or entirely) under certain conditions. This can be incredibly useful when you want to avoid Acheron to ensure that certain NPC are always killed (never defeated) or that Acheron does not choose an Event which teleports the player away.
 
