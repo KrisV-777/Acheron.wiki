@@ -69,13 +69,13 @@ Victim:
 All 3 sections use the same attributes, with two exceptions: Location based conditions are only run on the player and thus only read in the root scope:
 
 ```yaml
-# These are location based conditions (only run on the player). "LocationA" completely disabled Acheron while the player is in this
-# location, while "LocationT" only disables events which would teleport the player to some other location
+# These are location based conditions (only run on the player). "LocationA" completely
+# disabled Acheron while the player is in this location, while "LocationT" only
+# disables events which would teleport the player to some other location.
 LocationA:
 LocationT:
-# These are run on the specific actors themselves, you can exclude specific references, for example to make 
-# sure that certain quest related, generic bandits, are always killed, or their entire ActorBase, st every actor using this base
-# is excluded. You can also exclude Races or Factions, excluding all actors using this Race/Faction
+# These are run on the specific actors themselves. You can exclude specific references, 
+# their entire ActorBase or only actors which are in specific factions, or of a specific race.
 ActorBase:
 Reference:
 Race:
