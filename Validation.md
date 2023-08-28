@@ -41,7 +41,12 @@ This is a list of all instances in which Acheron does not intervene default comb
   - during Vanilla Brawling Fights
   - during the Dark Brotherhood Sanctuary Raid
   - while locked in Boethia's Sacrifice Pole *(the locked in actor can neither defeat nor be defeated)*
-
+- These NPC cannot be defeated:
+  - Any and all Dark Brotherhood Assassination targets (While their respective quest is active)
+- These NPC will always kill you:
+  - Estomo
+  - Stalf (During "The Bloodstone Chalice")
+  - Salonia Caelia (During "The Bloodstone Chalice")
 
 
 </details>
