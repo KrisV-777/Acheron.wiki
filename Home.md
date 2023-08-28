@@ -5,7 +5,7 @@ To achieve this, Acheron offers a variety of ways to interact with it, to build 
 
 1. [**Events**](https://github.com/Scrabx3/Acheron/wiki/Events)  
 Acheron does not specialize in answering *what* happens after you go down. This has the advantage it is a fairly open mod that can expand into pretty much any direction, allowing you to decide what a *Death Alternative* mod should really be about. But this advantage also means that it doesn't really do anything on its own.  
-To accommodate for this, Acheron uses a custom event system which can be expanded through 3rd party mods allowing anyone to easily expand on it in any way they see fit using `.yml` files.
+To accommodate for this, Acheron uses a custom event system which can be expanded through 3rd party mods allowing anyone to easily expand on it in any way they see fit using `.yaml` files.
 
 2. [**Hunter Pride**](https://github.com/Scrabx3/Acheron/wiki/Hunter-Pride)  
 Another interesting question might be: *"What happens if the player takes down another Character?"*. Most DA projects don't really care about this question, I mean killing is fun, right? But what if you wanted to do a pacifist run, or maybe prefer keeping them alive for some other reason?  
