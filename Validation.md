@@ -10,7 +10,41 @@ Preventing these issues from happening is essential for a fluid gameplay experie
 ## Native Validation
 This is a list of all instances in which Acheron does not intervene default combat behavior:
 
+<details>
+  <summary>Show list</summary>
 
+- Defeates are disabled entirely...
+  - during the Vanilla Intro (Unbound)
+  - while fighting specific enemies:
+    - Alduin
+    - Paarthurnax
+    - Durnehviir
+    - Miraak
+    - Miraaks Dragons
+    - Gaius Maro
+    - Emperor
+    - Emperor Decoy
+    - Astrid (Finale)
+    - Mercer Frey (Thieves Guild Finale)
+    - Malkoran
+    - Malkoran's Shade
+    - Vigilant Tyranus
+    - The Caller
+    - Gelebor (Finale)
+    - Ancano (Finale)
+    - Cicero (Only during "Cure for Madness")
+    - Tullius/Ulfric (Civial War Finale)
+    - Dexion (During "The Prophet")
+    - Harkon (Finale)
+    - Weylin
+    - Vilkas (During Training)
+  - during Vanilla Brawling Fights
+  - during the Dark Brotherhood Sanctuary Raid
+  - while locked in Boethia's Sacrifice Pole *(the locked in actor can neither defeat nor be defeated)*
+
+
+
+</details>
 
 ## Exclusion
 To inform Acheron of instances in which it should not take any actions to intervene with the vanilla behavior (death on 0 hp), you need to write custom `yaml` files and store them in `Data\SKSE\Acheron\Exclusion`. These `Exclusion.yaml` files use the following basic structure:
