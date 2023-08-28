@@ -32,7 +32,7 @@ This is a list of all instances in which Acheron does not intervene default comb
     - The Caller
     - Gelebor (Finale)
     - Ancano (Finale)
-    - Cicero (Only during "Cure for Madness")
+    - Cicero (During "Cure for Madness")
     - Tullius/Ulfric (Civial War Finale)
     - Dexion (During "The Prophet")
     - Harkon (Finale)
