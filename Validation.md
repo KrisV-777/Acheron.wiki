@@ -13,7 +13,7 @@ This is a list of all instances in which Acheron does not intervene default comb
 <details>
   <summary>Show list</summary>
 
-- Defeates are disabled entirely...
+- Acheron will not intervene...
   - during the Vanilla Intro (Unbound)
   - while fighting specific enemies:
     - Alduin
