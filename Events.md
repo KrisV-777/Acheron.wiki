@@ -1,11 +1,8 @@
-Acheron, by default, does not provide any complex Events on its own. Instead it relies on external mods to create their own quest and append them to Acherons internal event storage. These events will then be started when combat is ending iff their respective conditions apply
+Acheron, by default, does not provide any complex Events on its own. Instead it relies on external mods to create their own quest and append them to Acherons internal event storage. These events will then be started when combat is ending iff their respective conditions apply.
 
-# Adding an Event
-Events are stored as `yaml` files in `Data\\SKSE\\Acheron\\Consequences\\<EventType>`. When you want to add a new Event to Acheron, you hence create a new `event.yaml` file and add it to appropriate folder.  
-For example, a "Hostile" type event would go into `Data\\SKSE\\Acheron\\Consequences\\Hostile\\MyCoolEvent.yml`
-
-## Types of Events
-There are many ways how combat can end and how they end can influence what should happen in an event. Acheron simplifies this division for mod authors by dividing events into 5 categories, which allows you to only focus on a specific environment at a time.
+# Types of Events
+In Skyrim, there are many ways for how combat can end and now all of them can be easily identified or universally applied to some specific interaction. A bandit walking up to you after you lost to them in battle would likely treat you more roughly than a group of soldiers that just rescued you from a forsworn ambush.
+To accommodate this, Acheron natively divides events in 5 categories, each representing a unique situation in which combat has ended:
 
 - **Hostile**  
 The player and all their followers have all been defeated by some enemy faction with at least one of that enemy faction still being alive and well.
@@ -23,6 +20,10 @@ This is similar to the Hostile type, except this time the *enemy faction* is som
 - **NPC**  
 The player was not involved in the encounter.  
 Perhaps an Imperial and Stormcloak patrol are clashing near the road and you just pass by. If you do not join the fight and all actors of one faction are defeated, then this event type will be invoked.
+
+# Adding an Event
+Events are stored as `yaml` files in `Data\\SKSE\\Acheron\\Consequences\\<EventType>`. When you want to add a new Event to Acheron, you hence create a new `event.yaml` file and add it to appropriate folder.  
+For example, a "Hostile" type event would go into `Data\\SKSE\\Acheron\\Consequences\\Hostile\\MyCoolEvent.yml`
 
 ## Creating the Config File
 
