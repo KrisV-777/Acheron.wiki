@@ -1,23 +1,21 @@
 Acheron is a Death Alternative Framework for Skyrim SE
 
-The goal is to create a streamlined, diverse and fluent gameplay experience by adding various outcomes to death beyond the already established reloading while also offering entirely new ways of being defeated in combat than reloading a save.
+The goal is to create a streamlined, diverse and fluent gameplay experience for when you are being beaten in Combat, beyond simple reloading.  
+To achieve this, Acheron offers a variety of ways to interact with it, to build your very own interpretation of a death system:
 
----
-
-As a framework attempting to centralize death alternative style projects, Acheron hence offers a variety of ways to be interacted with:
 1. [**Events**](https://github.com/Scrabx3/Acheron/wiki/Events)  
-Acheron does not offer anything meaningful to the question _what should happen when the player is defeated_, allowing it to stay neutral and bend to pretty much any interpretation of what a Death Alternative should really be doing.  
-Events are appended to Acheron through `.yml` files which describe the Event and the environment it should be played in.
-2. [**Hunter Pride**](https://github.com/Scrabx3/Acheron/wiki/Hunter-Pride)  
-Hunter Pride is used to allow the player to interact with defeated NPC. When a NPC is defeated, the activation prompt is changed to "Defeated" and activating this defeated NPC will open a new menu managed by Acheron. By default Acheron offers options to..
-    - *Rescue* a NPC with a potion
-    - *Execute* (kill) that NPC
-    - *Rob* the NPCs inventory
-    - *Drain* (Feed and kill) that NPC   
+Acheron does not specialize in answering *what* happens after you go down. This has the advantage it is a fairly open mod that can expand into pretty much any direction, allowing you to decide what a *Death Alternative* mod should really be about. But this advantage also means that it doesn't really do anything on its own.  
+To accommodate for this, Acheron uses a custom event system which can be expanded through 3rd party mods allowing anyone to easily expand on it in any way they see fit using `.yml` files.
 
-    but authors may also add their own options to give the player entirely new ways of interacting with defeated NPC; Like poisoning them or tying them up.
+2. [**Hunter Pride**](https://github.com/Scrabx3/Acheron/wiki/Hunter-Pride)  
+Another interesting question might be: *"What happens if the player takes down another Character?"*. Most DA projects don't really care about this question, I mean killing is fun, right? But what if you wanted to do a pacifist run, or maybe prefer keeping them alive for some other reason?  
+The Vanilla game does not explore this thought process a lot and I'm wondering, why not? Acheron offers you a custom made menu to do exactly that, interact with actors that have been defeated, help them back up and take their money and go off.. or just finish them off after anyway.  
+As with events, these can be expanded by other mods, allowing for entirely new ways of designing quest and interacting with hostile quest targets.
+
 3. [**Papyrus**](https://github.com/Scrabx3/Acheron/wiki/Papyrus)  
-Acheron also offers a Papyrus API that can be used to be integrated with. This API is primarily going to be used by the two previous options, but consider that you can also use the API to react to an Actor being defeated passively. Like adding a debuff to the Player/a NPC every time they are defeated.
+Acheron also offers a Papyrus API, next to some utility functions for authors making add ons, it also includes a couple of events allowing you to listen for when Actors are defeated or rescued. You can use these to interact with Acheron passively, like tracking stats or perhaps adding a small debuff when someone goes down, listen for alternate quest endings?
+
 4. [**Validation**](https://github.com/Scrabx3/Acheron/wiki/Validation)  
-Less exciting, but just as important, Validation uses `.yml` files to create a config system which allows you to disable Acheron (partially or entirely) under certain conditions. This can be incredibly useful when you want to ensure (for example) that certain NPC are always killed (never defeated) or that Acheron does not choose an Event which teleports the player away.
+With great power there comes great responsibility, or something those lines. Being able to stop actors from dying through any and all attacks is great, but its not always ideal. There are some instances in Skyrim where intervening with common flow of combat (that is: dying) can become quite problematic, from stuck scripts overheating the papyrus engine to outright breaking quests.  
+Validation uses another system utilizing `.yaml` files to define custom conditions at which an actor should behave as if Acheron wasn't installed.
 
