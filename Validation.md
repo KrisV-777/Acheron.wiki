@@ -13,9 +13,16 @@ This is a list of all instances in which Acheron does not intervene default comb
 <details>
   <summary>Show list</summary>
 
-- Acheron will not intervene...
-  - during the Vanilla Intro (Unbound)
-  - while fighting specific enemies:
+- Locations in which Acheron will not be active:
+  - None thus far
+- Locations where Teleportation-Events are disabled:
+  - Sovngarde
+  - Cidhna Mine
+  - In Azuras Star
+  - Abandoned Shack
+- Acheron will not intervene:
+  - Vanilla Intro (Unbound)
+  - Fighting specific enemies:
     - Alduin
     - Paarthurnax
     - Durnehviir
@@ -38,20 +45,15 @@ This is a list of all instances in which Acheron does not intervene default comb
     - Harkon (Finale)
     - Weylin
     - Vilkas (During Training)
-  - during Vanilla Brawling Fights
-  - during the Dark Brotherhood Sanctuary Raid
-  - actions concerning actors locked in Boethia's Sacrifice Pillar
+  - Vanilla Brawling Fights
+  - Dark Brotherhood Sanctuary Raid
+  - Actions concerning actors locked in Boethia's Sacrifice Pillar
 - These NPC cannot be defeated:
   - Any and all Dark Brotherhood Assassination targets (While their respective quest is active)
 - These NPC will always kill you:
   - Estomo
   - Stalf (During "The Bloodstone Chalice")
   - Salonia Caelia (During "The Bloodstone Chalice")
-- In these Locations, Acheron will avoid events teleporting the player:
-  - Sovngarde
-  - Cidhna Mine
-  - In Azuras Star
-  - Abandoned Shack
 
 </details>
 
