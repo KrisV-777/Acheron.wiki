@@ -5,21 +5,21 @@ In Skyrim, there are many ways for how combat can end and now all of them can be
 To accommodate this, Acheron natively divides events in 5 categories, each representing a unique situation in which combat has ended:
 
 - **Hostile**  
-The player and all their followers have all been defeated by some enemy faction with at least one of that enemy faction still being alive and well.
+You (and all your companions) have been defeated by some enemy faction (bandits, forsworn, ...).
 
 - **Follower**  
-The player is defeated, as well as every actor of the enemy faction but a follower is still standing and saved the day!
+You are defeated in combat, but at least one of your companion is still standing and saved the day!
 
 - **Civilian**  
-The player and all their followers are defeated but some (to the player friendly) passerby got in combat with the enemy before they could collect their spoils of war. Think of this as some hunter helping you out and winning, or perhaps an Imperial/Stormcloak patrol helping you out in your time of need.
+A group of travelers or soldiers passed by and saved you from your predicament and helped you push back against the bandits that attacked you.
 
 - **Guard**  
-The player and all their followers are defeated by some guard they were in combat with.  
-This is similar to the Hostile type, except this time the *enemy faction* is some guard faction.
+You started a fight against a group of civilians, but a group of loyal guards/soldiers stood up against you and defeated you.
+(Similar to *Hostile*, except that the enemies that brought you to your knees are local soldiers)
 
 - **NPC**  
-The player was not involved in the encounter.  
-Perhaps an Imperial and Stormcloak patrol are clashing near the road and you just pass by. If you do not join the fight and all actors of one faction are defeated, then this event type will be invoked.
+The player was not involved in the encounter. 
+(Note: "Not involved" means that no NPC engaged in combat with either you OR your follower. A common example to this would be a group of Stormcloaks engaging combat with Imperials. If you do not get involved, not attacking either faction, then the Event Type will be this one.)
 
 # Adding an Event
 Events are stored as `yaml` files in `Data\\SKSE\\Acheron\\Consequences\\<EventType>`. When you want to add a new Event to Acheron, you hence create a new `event.yaml` file and add it to appropriate folder.  
