@@ -14,11 +14,11 @@ You are defeated in combat, but at least one of your companion is still standing
 A group of travelers or soldiers passed by and saved you from your predicament and helped you push back against the bandits that attacked you.
 
 - **Guard**  
-You started a fight against a group of civilians, but a group of loyal guards/soldiers stood up against you and defeated you.
+You started a fight against a group of civilians, but a group of loyal guards/soldiers stood up against you and defeated you.  
 (Similar to *Hostile*, except that the enemies that brought you to your knees are local soldiers)
 
 - **NPC**  
-The player was not involved in the encounter. 
+The player was not involved in the encounter.  
 (Note: "Not involved" means that no NPC engaged in combat with either you OR your follower. A common example to this would be a group of Stormcloaks engaging combat with Imperials. If you do not get involved, not attacking either faction, then the Event Type will be this one.)
 
 # Adding an Event
