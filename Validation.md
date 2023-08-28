@@ -85,26 +85,30 @@ Faction:
 A complete example:
 
 ```yaml
+# Exclude some Locations, either entirely or to avoid the player from being teleported away
 LocationA: 
   - 0x456|AncientTemples.esp
-  - 0xABC|EvilGrotto.esm
 LocationT:
   - 0xA1C6|CastleOfYang.esp
+  - 0xABC|EvilGrotto.esm
 
-Race:
-  - 0x789|EvilGrotto.esm
-  - 0x7AF9|CastleOfYang.esp
+# These references and actors with these races will always be killed and cannot defeat
 Reference:
   - 0xD3F001|CastleOfYang.esp
   - 0xD3F002|CastleOfYang.esp
   - 0xD3F003|CastleOfYang.esp
+Race:
+  - 0x789|EvilGrotto.esm
+  - 0x7AF9|CastleOfYang.esp
 
+# Everything that matches here will always kill their target
 Assailant:
   Reference:
     - 0xD3F004|CastleOfYang.esp
   Faction:
     - 0x7DCA|AncientTemples.esp
 
+# And the Actors matching here cannot be defeated
 Victim:
   ActorBase:
     - 0x19BE|EvilGrotto.esm
