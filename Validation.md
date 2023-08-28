@@ -47,15 +47,73 @@ This is a list of all instances in which Acheron does not intervene default comb
   - Estomo
   - Stalf (During "The Bloodstone Chalice")
   - Salonia Caelia (During "The Bloodstone Chalice")
-
+- In these Locations, Acheron will avoid events teleporting the player:
+  - Sovngarde
+  - Cidhna Mine
+  - In Azuras Star
+  - Abandoned Shack
 
 </details>
 
-## Exclusion
-To inform Acheron of instances in which it should not take any actions to intervene with the vanilla behavior (death on 0 hp), you need to write custom `yaml` files and store them in `Data\SKSE\Acheron\Exclusion`. These `Exclusion.yaml` files use the following basic structure:
+## Custom Validation
+Sometimes mods add new enemies, locations or quests to the game which can conflict with Acheron. It isn't possible to auto detect these, hence Acheron offers a config system which allows you to manually exclude specific NPC or Locations. These config files are `.yaml` files stored in `Data\SKSE\Acheron\Validation\` and use the following structure:
 
 ```yaml
-TODO...
+# Conditions here apply to both, Victim and Assailant..
+Assailant:
+  # .. here they only apply to the assailant..
+Victim:
+  # .. and here only to the victim.
 ```
 
-TODO... Explain every attribute
+All 3 sections use the same attributes, with two exceptions: Location based conditions are only run on the player and thus only read in the root scope:
+
+```yaml
+# These are location based conditions (only run on the player). "LocationA" completely disabled Acheron while the player is in this
+# location, while "LocationT" only disables events which would teleport the player to some other location
+LocationA:
+LocationT:
+# These are run on the specific actors themselves, you can exclude specific references, for example to make 
+# sure that certain quest related, generic bandits, are always killed, or their entire ActorBase, st every actor using this base
+# is excluded. You can also exclude Races or Factions, excluding all actors using this Race/Faction
+ActorBase:
+Reference:
+Race:
+Faction:
+```
+
+A complete example:
+
+```yaml
+LocationA: 
+  - 0x456|AncientTemples.esp
+  - 0xABC|EvilGrotto.esm
+LocationT:
+  - 0xA1C6|CastleOfYang.esp
+
+Race:
+  - 0x789|EvilGrotto.esm
+  - 0x7AF9|CastleOfYang.esp
+Reference:
+  - 0xD3F001|CastleOfYang.esp
+  - 0xD3F002|CastleOfYang.esp
+  - 0xD3F003|CastleOfYang.esp
+
+Assailant:
+  Reference:
+    - 0xD3F004|CastleOfYang.esp
+  Faction:
+    - 0x7DCA|AncientTemples.esp
+
+Victim:
+  ActorBase:
+    - 0x19BE|EvilGrotto.esm
+    - 0x1886|EvilGrotto.esm
+    - 0xAC68F|AncientTemples.esp
+  Race:
+    - 0x22BA3|CastleOfYang.esp
+  Faction: 
+    - 0xFE9|AncientTemples.esp
+
+```
+
