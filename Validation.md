@@ -40,7 +40,7 @@ This is a list of all instances in which Acheron does not intervene default comb
     - Vilkas (During Training)
   - during Vanilla Brawling Fights
   - during the Dark Brotherhood Sanctuary Raid
-  - while locked in Boethia's Sacrifice Pole *(the locked in actor can neither defeat nor be defeated)*
+  - actions concerning actors locked in Boethia's Sacrifice Pillar
 - These NPC cannot be defeated:
   - Any and all Dark Brotherhood Assassination targets (While their respective quest is active)
 - These NPC will always kill you:
