@@ -7,7 +7,7 @@ Ignoring these situations, enforcing the *intermediate step* anyway, can create 
 
 Preventing these issues from happening is essential for a fluid gameplay experience and thus, Acheron will purposefully not intervene vanilla combat mechanics.
 
-## Native Validation
+# Native Validation
 This is a list of all instances in which Acheron does not intervene default combat behavior:
 
 <details>
@@ -57,7 +57,7 @@ This is a list of all instances in which Acheron does not intervene default comb
 
 </details>
 
-## Custom Validation
+# Custom Validation
 Sometimes mods add new enemies, locations or quests to the game which can conflict with Acheron. It isn't possible to auto detect these, hence Acheron offers a config system which allows you to manually exclude specific NPC or Locations. These config files are `.yaml` files stored in `Data\SKSE\Acheron\Validation\` and use the following structure:
 
 ```yaml
