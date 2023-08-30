@@ -79,9 +79,42 @@ The condition argument can be used to disable your option in certain situations,
 Forms are given with the syntax `FormID|Plugin`. (for example: `0xA82BB|Skyrim.esm` to look up the "Vampire"-Keyword in Skyrim.esm)
 
 ## Reacting to Selection
+A new option in the menu is all nice and well, but doesn't really do much if you cannot run any code when its selected. When you install a new option into the menu, you also want to listen for its usage using `RegisterForHunterPrideSelect`, `RegisterForHunterPrideSelect_Alias` or `RegisterForHunterPrideSelect_MgEff`. This will send you the Event `OnHunterPrideSelect` every time an option is selected.
 
+In your code, add a new event to catch this event and check if the given option id matches one of the options you previously registered:
+```papyrus
+Event OnHunterPrideSelect(int aiOptionID, Actor akTarget)
+  If (aiOptionID == Acheron.GetOptionID("MyOption"))
+    Debug.Trace("My option has been selected on " + akTarget + "!")
+  EndIf
+EndEvent
+```
 
+## A complete Example
+```papyrus
+ScriptName ExampleScript extends ReferenceAlias
 
+String Property OptionID = "MyCoolCustomOption" AutoReadonly
 
+Event OnInit()
+  If(!Acheron.HasOption(OptionID))
+    ; Register option
+    int result = Acheron.AddOption(OptionID, "$Example_OptionName", "Example\\Icon.swf")
+    If (result > -1)
+      Debug.Trace("Successfully registered option!")
+    EndIf
+  EndIf
+  ; Register callback
+  Acheron.RegisterForHunterPrideSelect_Alias(self)
+EndEvent
+
+Event OnHunterPrideSelect(int aiOptionID, Actor akTarget)
+  ; Check if the selected option is the one we just registered
+  If (aiOptionID == Acheron.GetOptionID(OptionID))
+    ; Handle option selection
+    Debug.Trace("Example option has been selected on " + akTarget + "!")
+  EndIf
+EndEvent
+```
 
 
