@@ -20,10 +20,19 @@ In addition, mod authors may add their own options to this menu, to expand on th
 Hunter Pride option's are registered through papyrus, using the `AddOption` function in `Acheron.psc`. This function takes 4 arguments:
 - ***asOptionID***: An unique ID-String that is representing the option. Use as callback to get its internal ID or to remove the option again.
 - ***asOptionName***: The options name, this name will be displayed to them when they hover/select the option. Supports localization the same way as SkyUI MCM do.
-- ***asIconSource***: A file path, relative to 'Interface\\Acheron', leading to either a .dds, .png or .swf file with a icon to display.
+- ***asIconSource***: A file path, relative to 'Interface\\Acheron', leading to either a `.dds`, `.png` or `.swf` file with a icon to display.
 - ***asConditions***: A json string compressed to a single line which lists all of the conditions to be allowed
 
 ### The Icon
+Hunter Pride icons are images with a 1:1 aspect ratio which will be displayed in the menu when its open, to give players a chance to quickly find and use your option. The supported file types are `.dds`, `.png` and `.swf`:
+
+- ***DDS/PNG***:  
+These two file types behave essentially the same, they should have a minimum size of `512x512px`. The squared image is important to allow you to properly determine how the image is placed in the icon box. Using a different ratio than 1:1 may cause the image to be stretched or not centered correctly.
+- ***SWF***:  
+`.swf` files are a little more complicated but have a some benefits over common `.dds` or `.png` files, most notably: They are vector arts, as opposed to pixels. As before, ensure that the background of the `.swf` file is squared to allow optimal placement inside the icon box.  
+Additionally, `.swf` files allow you to store more than 1 image in a file by diving them into different frames. To tell Acheron which frame to render, append `{` followed by the frame number/name and then `}` to the end of the name. (For example: Imagine we have a .swf with a dog at frame 1 and a cat at frame 2, to render the dog, we would pass `DogCat.swf{1}` and to render the cat `DogCat.swf{2}`)
+
+Once you got your icon file, place it into `Data\Interface\Acheron\` and state the file path in the `asIconSource` parameter, so Acheron can find it.
 
 ### Conditions
 
