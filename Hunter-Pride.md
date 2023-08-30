@@ -5,11 +5,13 @@ Hunter's Pride is an ability that allows you to interact with these NPC in a var
 By default, the Hunter Pride Menu offers a total of 4 options to engage with defeated actors:
 
 - ***Rescue***: Uses the most effective potion in your inventory to rescue your target. This will free them from the defeat status.
-- ***Rob***: This will open the targets inventory, allowing you take everything out of it. This will count as an assault tho and alarm surrounding NPC.
+- ***Plunder***: This will open the targets inventory, allowing you take everything out of it. This will count as an assault tho and alarm surrounding NPC.
 - ***Execute***: Defeated actors are usually immune to damage. You can use this setting to kill them through their defeat status. (This is treated as murder)
 - ***Drain (Feed)***: As a vampire, you may feed on defeated targets, killing them in the process. (This too, is treated as murder)
-
-TODO: Add pic of default menu
+<br/><br/>
+<p align="center">
+  <img src="https://github.com/Scrabx3/Acheron/assets/83495911/e259abbe-ae78-4430-bdda-dfbab38b0fd8" />
+</p>
 
 # Custom Options
 In addition, mod authors may add their own options to this menu, to expand on the things you can do. Addition of options can be temporary or permanent, so if you let's say wanted to Kidnap some specific NPC and only allow the option for one specific quest, you can do that!
