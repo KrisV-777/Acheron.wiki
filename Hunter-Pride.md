@@ -21,7 +21,7 @@ Hunter Pride option's are registered through papyrus, using the `AddOption` func
 - ***asOptionID***: An unique ID-String that is representing the option. Use as callback to get its internal ID or to remove the option again.
 - ***asOptionName***: The options name, this name will be displayed to them when they hover/select the option. Supports localization the same way as SkyUI MCM do.
 - ***asIconSource***: A file path, relative to 'Interface\\Acheron', leading to either a `.dds`, `.png` or `.swf` file with a icon to display.
-- ***asConditions***: A json string compressed to a single line which lists all of the conditions to be allowed
+- ***asConditions***: A json string compressed to a single line which lists all of the conditions to be allowed.
 
 ### The Icon
 Hunter Pride icons are images with a 1:1 aspect ratio which will be displayed in the menu when its open, to give players a chance to quickly find and use your option. The supported file types are `.dds`, `.png` and `.swf`:
@@ -35,6 +35,48 @@ Additionally, `.swf` files allow you to store more than 1 image in a file by div
 Once you got your icon file, place it into `Data\Interface\Acheron\` and state the file path in the `asIconSource` parameter, so Acheron can find it.
 
 ### Conditions
+The condition argument can be used to disable your option in certain situations, like when activating an essential actor, or maybe because you only want to enable an option on some specific type of actor. The string should use the following syntax, compressed into a single line:
+
+```json
+{
+  "Player": {
+    "HAS": {
+      "Keywords": [],
+      "Factions": []
+    },
+    "NOT": {
+      "Keywords": [],
+      "Factions": []
+    }
+  },
+  "Target": {
+    "HAS": {
+      "Keywords": [],
+      "Factions": []
+    },
+    "NOT": {
+      "Keywords": [],
+      "Factions": []
+    },
+    "IS": [
+      "Essential",
+      "NonEssential",
+      "Hostile",
+      "NonHostile"
+    ]
+  }
+}
+```
+
+- Conditions can either be run on the player or on the target. The target is always a defeated NPC (human).
+- The `HAS` section is used to check if the condition target *has* the specified keywords/factions.
+- The `NOT` works in the same way as the `HAS` one, but in reverse, checking if condition is *not* valid.
+- The `IS` branch, only available to the target actor, checks some attribute on the target actor:
+  - Essential asks if the target is essential, disabling itself if the target is not essential.
+  - Hostile asks if the target is hostile towards the player, disabling itself when the target is friendly.
+  - The `non` prefixed-conditions behave the same as their default ones, but negate the result.
+
+Forms are given with the syntax `FormID|Plugin`. (for example: `0xA82BB|Skyrim.esm` to look up the "Vampire"-Keyword in Skyrim.esm)
 
 ## Reacting to Selection
 
