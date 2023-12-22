@@ -96,9 +96,9 @@ Acheron Events are all stored as quests. This here should point at the quest for
 - **Priority**  
 The priority of your event. Should be one of the following:
   1. _Default Events_ (0);  
-Simple fallback events that require little to no context to be played. No story, fully radiant.
+Simple fallback events that require little to no context to be played. No story, short, fully radiant.
   2. _Common Events_ (1);  
-Generic events which may include some story reference but are mostly radiant still.
+Generic events which may include some story telling or recognize the surrounding environment but are otherwise radiant.
   3. _Story Events_ (2);  
 Events which want to start or continue some story. These events are usually not radiant and are intended to advance character/story progression in some way, but aren't time sensitive, i.e. don't _break_ the underlying story when the event isn't played on the very next defeat.
   4. _Priority Events_ (3);  
