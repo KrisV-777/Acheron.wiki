@@ -54,6 +54,8 @@ Conditions:
             - 0xA7EF|Example.esp: false
         Keyword:
             - 688827|Skyrim.esm: true
+        CrimeFaction:
+            - None
 
     Victim:
         Faction:
@@ -175,6 +177,8 @@ Should be one of the following:
 
     - Faction:  
 A list of factions to check the condition target against
+    - CrimeFaction:  
+A list of possible crime factions the that the condition target should (not) be part of
     - Keyword:  
 A list of keywords to check the condition target against
     - Location:  
