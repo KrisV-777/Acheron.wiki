@@ -129,6 +129,7 @@ Conditions to run on the victim of the most recent encounter. This is either the
     - RaceType:  
 The Race of some actor. This condition only makes sense for the assailants, as the victim will always be a human.
 Should be one of the following:
+      - Human
       - Wolf
       - Dog
       - Chicken
@@ -151,7 +152,7 @@ Should be one of the following:
       - AshHopper
       - Dragon
       - DragonPriest
-      - Draugr
+      - Draugr (includes Skeletons and other Draugr-like creatures)
       - DwarvenSphere
       - DwarvenSpider
       - DwarvenCenturion
@@ -171,7 +172,7 @@ Should be one of the following:
       - Spriggan
       - Troll
       - VampireLord
-      - Werewolf
+      - Werewolf (includes Werebears)
       - Wispmother
       - Wisp
 
