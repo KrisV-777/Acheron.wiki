@@ -114,7 +114,7 @@ The time (in in-game hours) that should pass before your event can start a secon
 If this event teleports the player to some different location when the event starts.
 
 - **Teleport**:  
-If this event teleports the player to some different location at any point (implied true if "StartTeleport" is set).
+If this event teleports the player to some different location at any point while playing. (Implied 'true' if 'StartTeleport' is set).
 
 - **InCombat**:  
 If this event is allowed to start while combat is still ongoing.
