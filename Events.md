@@ -37,7 +37,8 @@ Quest: 0xABC|Example.esp
 
 Priority: 2
 Cooldown: 0
-Teleport: false
+StartTeleport: false
+Teleport: true
 InCombat: false
 Hidden: false
 
@@ -109,10 +110,13 @@ Story Events which are time sensitive. This priority is reserved for events whic
 - Cooldown:  
 The time (in in-game hours) that should pass before your event can start a second time. (Default: 0)
 
-- **Teleport**:  
-If this event teleports the player to some different location.
+- **StartTeleport**:  
+If this event teleports the player to some different location when the event starts.
 
-- **InCombat:**  
+- **Teleport**:  
+If this event teleports the player to some different location at any point (implied true if "StartTeleport" is set).
+
+- **InCombat**:  
 If this event is allowed to start while combat is still ongoing.
 
 - Requirements:  
