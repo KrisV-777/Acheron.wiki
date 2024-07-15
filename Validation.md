@@ -20,8 +20,9 @@ This is a list of all instances in which Acheron does not intervene default comb
   - Cidhna Mine
   - In Azuras Star
   - Abandoned Shack
+  - Thalmor Embassy
+  - Helgen (During "Unbound" (Vanilla Intro))
 - Acheron will not intervene:
-  - Vanilla Intro (Unbound)
   - Fighting specific enemies:
     - Alduin
     - Paarthurnax
